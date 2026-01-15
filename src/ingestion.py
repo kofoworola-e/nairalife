@@ -1,9 +1,17 @@
 import requests
 from bs4 import BeautifulSoup
 import logging
+import time
 
 # Configure logging (So we see errors clearly)
-logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")
+logging.basicConfig(
+    level=logging.INFO, 
+    format="%(asctime)s - %(levelname)s - %(message)s",
+    handlers=[
+        logging.FileHandler("logs/app.log"),
+        logging.StreamHandler()
+    ]
+    )
 
 class JumiaScraper:
     """
@@ -27,44 +35,53 @@ class JumiaScraper:
         The main public method. You give it a URL, it gives you the data.
         Returns a dictionary: {"item": str, "price": int}
         """
-        try:
-            logging.info(f"Connecting to {url}...")
-            response = requests.get(url, headers=self.headers)
+        max_retries = 3
 
-            if response.status_code != 200:
-                logging.error(f"Failed to fetch page. Status: {response.status_code}")
-                return None
+        for attempt in range(max_retries):
+            try:
+                logging.info(f"Connecting to {url}...")
+                response = requests.get(url, headers=self.headers)
 
-            # Parse the HTML
-            soup = BeautifulSoup(response.content, "html.parser")
+                if response.status_code == 200:
+                    # Parse the HTML
+                    soup = BeautifulSoup(response.content, "html.parser")
 
-            # 1. Get Name
-            name_tag = soup.find("h1")
-            product_name = name_tag.text.strip() if name_tag else "Unknown Product"
+                    # 1. Get Name
+                    name_tag = soup.find("h1")
+                    product_name = name_tag.text.strip() if name_tag else "Unknown Product"
 
-            # 2. Get Price
-            # Note: We use the class name you found yesterday
-            price_tag = soup.find("span", class_="-b -ubpt -tal -fs24 -prxs")
+                    # 2. Get Price
+                    price_tag = soup.find("span", class_="-b -ubpt -tal -fs24 -prxs")
 
-            if price_tag:
-                raw_price = price_tag.text.strip()
-                # We call our internal helper method to clean the number
-                clean_price = self._clean_price(raw_price)
-                
-                logging.info(f"Successfully scraped: {product_name} -> ₦{clean_price}")
-                
-                return {
-                    "item": product_name,
-                    "price": clean_price,
-                    "source": "Jumia"
-                }
-            else:
-                logging.warning("Price tag not found on page.")
-                return None
+                    if price_tag:
+                        raw_price = price_tag.text.strip()
+                        # We call our internal helper method to clean the number
+                        clean_price = self._clean_price(raw_price)
+                        
+                        logging.info(f"Successfully scraped: {product_name} -> NGN{clean_price}")
+                        
+                        return {
+                            "item": product_name,
+                            "price": clean_price,
+                            "source": "Jumia"
+                        }
+                    else:
+                        logging.warning(f"Attempt {attempt + 1}: Price tag not found on page.")
 
-        except Exception as e:
-            logging.error(f"Error occurred: {e}")
-            return None
+                else:
+                    logging.warning(f"Attempt {attempt + 1}: Failed to retrieve page, status code: {response.status_code}")   
+
+            except Exception as e:
+                logging.error(f"Attempt {attempt + 1} Error: {e}")
+
+            if attempt < max_retries - 1:
+                wait_time = 2 ** attempt  # Exponential backoff
+                logging.info(f"Retrying in {wait_time} seconds...")
+                time.sleep(wait_time)
+
+        logging.error(f"All {max_retries} attempts failed for URL: {url}")
+        return None
+            
 
     def _clean_price(self, raw_price: str) -> int:
         """
