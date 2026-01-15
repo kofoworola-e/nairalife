@@ -2,3 +2,20 @@
 2026-01-15 15:26:32,940 - INFO - Database initialized successfully.
 2026-01-15 15:26:32,942 - INFO - Connecting to https://www.jumia.com.ng/big-bull-rice-50kg-399018372.html...
 2026-01-15 15:26:35,437 - INFO - Successfully scraped: Big Bull  Rice 50Kg -> NGN73500
+2026-01-15 15:45:47,251 - INFO - Database initialized successfully.
+2026-01-15 15:45:47,251 - INFO - Processing: Rice (5kg)
+2026-01-15 15:45:47,252 - INFO - Connecting to https://www.jumia.com.ng/big-bull-rice-5kg-399018373.html...
+2026-01-15 15:45:48,834 - INFO - Successfully scraped: Big Bull  Rice 5Kg -> NGN15300
+2026-01-15 15:45:48,844 - INFO - Saved to DB: Big Bull  Rice 5Kg - NGN15300
+2026-01-15 15:45:48,850 - INFO - Processing: Vegetable Oil (750ml)
+2026-01-15 15:45:48,851 - INFO - Connecting to https://www.jumia.com.ng/golden-penny-soya-oil-750ml-401725306.html...
+2026-01-15 15:45:50,434 - INFO - Successfully scraped: Golden Penny Soya Oil -750ml -> NGN5662
+2026-01-15 15:45:50,448 - INFO - Saved to DB: Golden Penny Soya Oil -750ml - NGN5662
+2026-01-15 15:45:50,451 - INFO - Processing: Malt Drink (24x330ml)
+2026-01-15 15:45:50,451 - INFO - Connecting to https://www.jumia.com.ng/malta-guinness-can-330ml-x24-404812184.html...
+2026-01-15 15:45:51,931 - INFO - Successfully scraped: Malta Guinness Can 330ml x24 -> NGN12411
+2026-01-15 15:45:51,943 - INFO - Saved to DB: Malta Guinness Can 330ml x24 - NGN12411
+2026-01-15 15:45:51,947 - INFO - Processing: Milo Activ-Go (800g)
+2026-01-15 15:45:51,947 - INFO - Connecting to https://www.jumia.com.ng/milo-activ-go-sachet-800g-87161787.html...
+2026-01-15 15:45:53,441 - INFO - Successfully scraped: Milo Activ-Go Sachet 800g -> NGN7605
+2026-01-15 15:45:53,452 - INFO - Saved to DB: Milo Activ-Go Sachet 800g - NGN7605
