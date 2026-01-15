@@ -1,49 +1,22 @@
-import requests
-from bs4 import BeautifulSoup
+from src.ingestion import JumiaScraper
 
-# 1. The Target URL 
-URL = "https://www.jumia.com.ng/big-bull-rice-50kg-399018372.html"
+def main():
+    # 1. Instantiate the Class (Create the Object)
+    scraper = JumiaScraper()
 
-# 2. The Headers (The Disguise)
-# If we don't send this, the website knows we are a bot and might block us.
-headers = {
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36"
-}
+    # 2. Define the URL
+    url = "https://www.jumia.com.ng/big-bull-rice-50kg-399018372.html" # Use your URL
 
-try:
-    print(f"📡 Connecting to {URL}...")
-    response = requests.get(URL, headers=headers)
-    
-    # Check if connection was successful (Status Code 200)
-    if response.status_code == 200:
-        print("✅ Connection Successful!")
-        
-        # 3. Parse the HTML
-        soup = BeautifulSoup(response.content, "html.parser")
-        
-        # 4. Extract Data 
-        name_tag = soup.find("h1")
-        product_name = name_tag.text.strip() if name_tag else "Unknown Product"
+    # 3. Use the Method
+    # Notice how clean this looks compared to the script yesterday!
+    data = scraper.fetch_price(url)
 
-        price_tag = soup.find("span", class_="-b -ubpt -tal -fs24 -prxs")
-
-        if price_tag:
-            raw_price = price_tag.text.strip()
-
-            # Clean the price string (remove currency symbols, commas, etc.)
-            clean_price_str = raw_price.replace("₦", "").replace(",", "").strip()
-        
-            print("\n--- RESULTS ---")
-            print(f"Item: {product_name}")
-            print(f"Raw Price: {raw_price}")
-            print(f"Clean Price (int): {clean_price_str}")
-            print("----------------")
-
-        else:
-            print("❌ Price tag not found.")
-        
+    # 4. Show Result
+    if data:
+        print("\n🎉 SUCCESS! Data Ready for Database:")
+        print(data)
     else:
-        print(f"❌ Failed. Status Code: {response.status_code}")
+        print("\n❌ Failed to get data.")
 
-except Exception as e:
-    print(f"❌ Error: {e}")
+if __name__ == "__main__":
+    main()
